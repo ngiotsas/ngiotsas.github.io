@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Giotsas — Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="Main_Style.css">
+<link rel="stylesheet" href="Header.css">
+<link rel="stylesheet" href="Footer.css">
+</head>
+<body>
+<header class="nav" data-page="guides"></header>
+
+<main class="wrap">
+  <div class="page subpage" id="page-guides">
+<p class="eyebrow">// man -k guide</p>
+    <h2>Guides</h2>
+    <p class="lede">Write-ups of things I had to figure out the hard way, so you don't have to.</p>
+    <div class="trace">
+
+      <!-- Copy this block for each new guide:
+      <div class="hop">
+        <span class="hop-n">1</span>
+        <div class="hop-main">
+          <a class="proj-name" href="LINK">Guide title</a>
+          <p class="proj-desc">One or two lines on what it covers.</p>
+          <div class="hop-tags"><span class="tag">tag</span></div>
+        </div>
+        <span class="hop-ms">~5 min read</span>
+      </div>
+      -->
+
+      <div class="hop">
+        <span class="hop-n">1</span>
+        <div class="hop-main">
+          <a class="proj-name" href="guides/windows-11-clean-install.html">How to clean install Windows 11</a>
+          <p class="proj-desc">From a USB stick to a fresh desktop, with a local account instead of a Microsoft one: Shift+F10 and one command.</p>
+          <div class="hop-tags"><span class="tag">windows-11</span><span class="tag">clean-install</span><span class="tag">local-account</span></div>
+        </div>
+        <span class="hop-ms">~6 min read</span>
+      </div>
+
+      <div class="hop">
+        <span class="hop-n">2</span>
+        <div class="hop-main">
+          <a class="proj-name" href="guides/make-finder-better.html">How to make Finder better (because it's bad)</a>
+          <p class="proj-desc">Settings, hidden shortcuts and a few Terminal tweaks that make macOS Finder a lot less annoying. Yes, cut and paste exists.</p>
+          <div class="hop-tags"><span class="tag">macos</span><span class="tag">finder</span><span class="tag">defaults-write</span></div>
+        </div>
+        <span class="hop-ms">~5 min read</span>
+      </div>
+
+      <div class="hop">
+        <span class="hop-n">3</span>
+        <div class="hop-main">
+          <a class="proj-name" href="guides/ds-store-rant.html">.DS_Store: a rant</a>
+          <p class="proj-desc">The hidden file Finder leaves in every folder you open, the places it leaks to, and how to keep it out of your repos, zips and shared drives.</p>
+          <div class="hop-tags"><span class="tag">rant</span><span class="tag">macos</span><span class="tag">git</span></div>
+        </div>
+        <span class="hop-ms">~4 min of venting</span>
+      </div>
+
+      <div class="hop">
+        <span class="hop-n">4</span>
+        <div class="hop-main">
+          <a class="proj-name" href="guides/run-a-local-llm.html">How to run a local LLM</a>
+          <p class="proj-desc">Your own AI on your own computer with Ollama: what hardware you need, picking a model, a proper chat window, and the local API.</p>
+          <div class="hop-tags"><span class="tag">ollama</span><span class="tag">local-ai</span><span class="tag">self-hosted</span></div>
+        </div>
+        <span class="hop-ms">~6 min read</span>
+      </div>
+
+      <div class="hop">
+        <span class="hop-n">5</span>
+        <div class="hop-main">
+          <a class="proj-name" href="guides/stablepoint-custom-nameservers.html">How to set up custom cPanel nameservers on a Stablepoint reseller</a>
+          <p class="proj-desc">Put your own brand on your clients' DNS: glue records, A records, WHM, and checking it all with dig.</p>
+          <div class="hop-tags"><span class="tag">dns</span><span class="tag">cpanel</span><span class="tag">whm</span><span class="tag">stablepoint</span></div>
+        </div>
+        <span class="hop-ms">~6 min read</span>
+      </div>
+
+      <div class="hop">
+        <span class="hop-n">6</span>
+        <div class="hop-main">
+          <a class="proj-name" href="guides/windows-apps-on-mac-parallels.html">How to use Access and other Windows-only apps on a Mac with Parallels Desktop</a>
+          <p class="proj-desc">Access, iSpring, PrintKey 2000 and friends on macOS: installing Windows in Parallels, Coherence mode, and sharing files between the two.</p>
+          <div class="hop-tags"><span class="tag">macos</span><span class="tag">parallels</span><span class="tag">windows-apps</span></div>
+        </div>
+        <span class="hop-ms">~6 min read</span>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="wrap"></footer>
+
+<script src="main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility/dist/sienna-accessibility.umd.js" async></script>
+</body>
+</html>

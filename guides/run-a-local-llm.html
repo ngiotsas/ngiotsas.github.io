@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Giotsas — Run a local LLM</title>
+<meta name="description" content="How to run a large language model on your own computer with Ollama: what hardware you need, picking a model, a chat UI, and the local API.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../Main_Style.css">
+<link rel="stylesheet" href="../Header.css">
+<link rel="stylesheet" href="../Footer.css">
+</head>
+<body>
+<header class="nav" data-page="guides"></header>
+
+<main class="wrap">
+  <div class="page subpage" id="page-guide">
+<p class="eyebrow">// ollama run --no-cloud-thanks</p>
+    <h2>How to run a local LLM</h2>
+    <p class="lede">Your own AI, on your own computer. No subscription, no rate limits, and nothing you type leaves the machine. It won't beat the big cloud models, but it's free, it works offline, and it never tells you it's "at capacity".</p>
+
+    <article class="guide">
+
+      <h3>Can my computer handle it?</h3>
+      <p>Memory is what matters. The model has to fit in your GPU's memory (VRAM), or on a Mac with Apple Silicon, in your normal RAM, since it's shared. Rough guide:</p>
+      <ul>
+        <li><b>8&nbsp;GB:</b> small models, around 3–4 billion parameters ("3B", "4B"). Fine for quick questions and summaries.</li>
+        <li><b>16&nbsp;GB:</b> 7–14B models. The sweet spot. Genuinely useful.</li>
+        <li><b>32&nbsp;GB or more:</b> 20–30B+ models. Now we're talking.</li>
+      </ul>
+      <p>Rule of thumb: a model needs a bit over half a gigabyte per billion parameters, plus some room to breathe. No GPU? It still runs on the CPU, just slowly. Like, make-a-coffee slowly.</p>
+
+      <h3>1. Install Ollama</h3>
+      <p><a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> downloads models and runs them for you, with one command. It's free and open source.</p>
+      <ul>
+        <li><b>macOS and Windows:</b> download the installer from <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a> and run it.</li>
+        <li><b>Linux:</b>
+          <pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+          (Yes, piping a script from the internet into your shell. Read it first if that makes you itchy. It made me itchy.)
+        </li>
+      </ul>
+
+      <h3>2. Pick a model and run it</h3>
+      <p>Browse <a href="https://ollama.com/library" target="_blank" rel="noopener">ollama.com/library</a>. New models come out basically every week, so check what's popular there rather than trusting any guide (including this one). Each model page lists its sizes; pick one that fits your memory from the list above.</p>
+      <p>Then open a terminal and run it. For example, Google's Gemma 3:</p>
+      <pre><code>ollama run gemma3</code></pre>
+      <p>The first time, it downloads the model (a few gigabytes, so maybe not on hotel Wi-Fi). Then you get a prompt and can just start typing. Type <code>/bye</code> to quit.</p>
+      <p>Want a specific size? Add it after a colon, like <code>gemma3:12b</code>.</p>
+
+      <h3>3. Useful commands</h3>
+      <ul>
+        <li><code>ollama list</code>: what you've downloaded.</li>
+        <li><code>ollama pull &lt;model&gt;</code>: download without starting a chat.</li>
+        <li><code>ollama ps</code>: what's loaded in memory right now.</li>
+        <li><code>ollama rm &lt;model&gt;</code>: delete one. Models are big and your disk is not infinite.</li>
+      </ul>
+
+      <h3>4. Get a proper chat window</h3>
+      <p>The terminal is fine, but if you want something that looks like ChatGPT, with chat history and file uploads:</p>
+      <ul>
+        <li><b>Ollama's own app</b> on macOS and Windows has a basic chat window built in.</li>
+        <li><b><a href="https://lmstudio.ai" target="_blank" rel="noopener">LM Studio</a></b> is a whole separate app with its own model browser. Good if you'd rather not touch the terminal at all, and it can replace Ollama entirely.</li>
+        <li><b><a href="https://openwebui.com" target="_blank" rel="noopener">Open WebUI</a></b> runs in your browser and talks to Ollama. With Docker installed:
+          <pre><code>docker run -d -p 3000:8080 \
+  --add-host=host.docker.internal:host-gateway \
+  -v open-webui:/app/backend/data \
+  --name open-webui ghcr.io/open-webui/open-webui:main</code></pre>
+          Then open <code>http://localhost:3000</code>.
+        </li>
+      </ul>
+
+      <h3>5. Use it from your own code</h3>
+      <p>Ollama runs a local API on port 11434, which is where it gets fun:</p>
+      <pre><code>curl http://localhost:11434/api/generate -d '{
+  "model": "gemma3",
+  "prompt": "Explain DNS like I am a cat",
+  "stream": false
+}'</code></pre>
+      <p>It also speaks the OpenAI-style API at <code>http://localhost:11434/v1</code>, so a lot of apps and libraries that expect OpenAI work if you point them there. Any API key works, it doesn't check.</p>
+
+      <div class="callout">
+        <b>Keep it local:</b> by default Ollama only listens on your own machine (<code>127.0.0.1</code>). If you open it up to your network, anyone who can reach that port can use your GPU. Put it behind a firewall or a reverse proxy with auth, not straight on the internet. Please. I've seen the Shodan results.
+      </div>
+
+      <p class="guide-back"><a href="../guides.html">← all guides</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="wrap"></footer>
+
+<script src="../main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility/dist/sienna-accessibility.umd.js" async></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Giotsas — The .DS_Store rant</title>
+<meta name="description" content="A rant about macOS .DS_Store files: what they are, why they end up everywhere, and how to keep them out of git, zips and shared drives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../Main_Style.css">
+<link rel="stylesheet" href="../Header.css">
+<link rel="stylesheet" href="../Footer.css">
+</head>
+<body>
+<header class="nav" data-page="guides"></header>
+
+<main class="wrap">
+  <div class="page subpage" id="page-guide">
+<p class="eyebrow">// find / -name .DS_Store | wc -l</p>
+    <h2>.DS_Store: a rant</h2>
+    <p class="lede">There is a file on your Mac that you never made, never asked for, and will never open. It's in every folder you've ever looked at. And it is coming with you, everywhere you go.</p>
+
+    <article class="guide">
+
+      <h3>What even is it</h3>
+      <p><code>.DS_Store</code> stands for "Desktop Services Store". Every time you open a folder in Finder, Finder quietly drops one in there to remember how you like that folder to look: icon positions, list or grid view, sort order, window size, background colour.</p>
+      <p>Window size. Of a folder. In a hidden file. In <i>every</i> folder.</p>
+      <p>Because it starts with a dot, macOS hides it from you, so you never see it. You know who does see it? Everyone else.</p>
+
+      <h3>Where it ends up</h3>
+      <ul>
+        <li><b>Your git repos.</b> You run <code>git add .</code>, push, and congratulations, the whole internet now knows how you arranged the icons in <code>src/</code>. This very website has a commit in its history called "Delete .DS_Store". I'm not proud of it.</li>
+        <li><b>Your zip files.</b> Zip a folder from Finder and send it to someone on Windows. They open it and find a <code>.DS_Store</code> and a whole <code>__MACOSX</code> folder full of more junk. They now think you're weird.</li>
+        <li><b>USB sticks and network shares.</b> Plug a stick into a Mac for five seconds and every folder you clicked on gets one. Your Windows and Linux friends see all of them. Every. Single. One.</li>
+        <li><b>Web servers.</b> Upload a folder to a server without cleaning it and anyone can download the <code>.DS_Store</code> and read the names of files in that folder, including the ones you didn't link anywhere. There are tools made just for this. It's a real security problem, caused by a file whose job is to remember icon positions.</li>
+      </ul>
+
+      <h3>Can I turn it off?</h3>
+      <p>On your own Mac's drive? No. Apple gives you no setting for it. You get to live with it, like a roommate who pays no rent.</p>
+      <p>On network shares and USB drives you can, with the Terminal commands from <a href="make-finder-better.html">the Finder guide</a>. For everything else, here's damage control.</p>
+
+      <h3>Damage control</h3>
+      <p><b>Ignore it in every git repo, forever.</b> Do this once and you'll never commit one again:</p>
+      <pre><code>echo ".DS_Store" >> ~/.gitignore_global
+git config --global core.excludesfile ~/.gitignore_global</code></pre>
+
+      <p><b>Already committed some?</b> Remove them from the repo (your files stay where they are) and commit:</p>
+      <pre><code>find . -name .DS_Store -print0 | xargs -0 git rm --cached --ignore-unmatch
+git commit -m "Delete .DS_Store (again)"</code></pre>
+
+      <p><b>Nuke every one in a folder and everything under it:</b></p>
+      <pre><code>find . -name .DS_Store -delete</code></pre>
+      <p>Finder will make new ones next time you open those folders. This is a war you can't win, only manage.</p>
+
+      <p><b>Zip a folder without the junk:</b> use Terminal instead of Finder's <i>Compress</i>:</p>
+      <pre><code>zip -r archive.zip my-folder -x "*.DS_Store"</code></pre>
+      <p>No <code>.DS_Store</code>, no <code>__MACOSX</code>, no weird looks.</p>
+
+      <div class="callout">
+        <b>In conclusion:</b> it's 2026, Finder still needs a hidden file in every folder to remember where an icon goes, and the rest of us have had a <code>.gitignore</code> line for it since the 2000s. Add it, nuke them, move on. I'll be here, deleting them.
+      </div>
+
+      <p class="guide-back"><a href="../guides.html">← all guides</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="wrap"></footer>
+
+<script src="../main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility/dist/sienna-accessibility.umd.js" async></script>
+</body>
+</html>

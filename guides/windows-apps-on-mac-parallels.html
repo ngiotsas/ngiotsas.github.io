@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Giotsas — Windows apps on a Mac</title>
+<meta name="description" content="How to run Microsoft Access, iSpring, PrintKey 2000 and other Windows-only apps on macOS with Parallels Desktop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../Main_Style.css">
+<link rel="stylesheet" href="../Header.css">
+<link rel="stylesheet" href="../Footer.css">
+</head>
+<body>
+<header class="nav" data-page="guides"></header>
+
+<main class="wrap">
+  <div class="page subpage" id="page-guide">
+<p class="eyebrow">// wine? no. parallels.</p>
+    <h2>How to use Access and other Windows-only apps on a Mac with Parallels Desktop</h2>
+    <p class="lede">You switched to a Mac. Great choice. Then someone sends you an Access database, your course needs iSpring, and you really miss PrintKey 2000. There's no Mac version of any of them. So we'll bring a little bit of Windows along, and make it look like it isn't there.</p>
+
+    <article class="guide">
+
+      <h3>What you need</h3>
+      <ul>
+        <li>A Mac with at least 16&nbsp;GB of RAM if you can. 8&nbsp;GB works, but Windows and macOS will fight over it, and you'll lose.</li>
+        <li>About 60&nbsp;GB of free disk space for Windows and your apps.</li>
+        <li><a href="https://www.parallels.com" target="_blank" rel="noopener">Parallels Desktop</a>. It's paid (a yearly subscription), but there's a free trial, so you can check your apps work before you pay.</li>
+        <li>A Windows 11 license. You can try it out without one, but you'll want to activate it eventually (and yes, you have one eh *wink wink*).</li>
+        <li>The Windows apps themselves, with their own licenses: Microsoft 365 for Access, iSpring Suite, and so on.</li>
+      </ul>
+
+      <h3>Apple Silicon or Intel? It matters a bit</h3>
+      <p>Click the Apple menu → <i>About This Mac</i>. If it says <b>M1, M2, M3</b> or newer, you have Apple Silicon, and Parallels installs the ARM version of Windows 11. Sounds scary, but Windows has a built-in translator that runs normal Windows apps on it, and most work fine.</p>
+      <p>"Most" because apps that need their own drivers, like some printers, USB dongles and anti-cheat games, might not. That's why you use the trial first. If it says <b>Intel</b>, you get normal Windows and nearly everything just works.</p>
+
+      <h3>1. Install Parallels and Windows</h3>
+      <ol>
+        <li>Download Parallels Desktop from <a href="https://www.parallels.com" target="_blank" rel="noopener">parallels.com</a> and install it.</li>
+        <li>The Installation Assistant opens. Choose <i>Get Windows 11 from Microsoft</i> and click <i>Install Windows</i>. Parallels downloads and installs it for you. No USB sticks, no boot menus. Compared to <a href="windows-11-clean-install.html">a real clean install</a>, this is a holiday.</li>
+        <li>Sign in or create a Parallels account when it asks, and wait. Go make a coffee.</li>
+        <li>When Windows is up, activate it in <i>Settings → System → Activation</i>.</li>
+      </ol>
+
+      <h3>2. Install your Windows apps</h3>
+      <p>Inside Windows, install apps exactly like on a normal PC. Some notes for the usual suspects:</p>
+      <ul>
+        <li><b>Microsoft Access:</b> it only exists for Windows, Mac Office doesn't have it. In Windows, sign in at <a href="https://www.office.com" target="_blank" rel="noopener">office.com</a> with your Microsoft 365 account and install the apps from there. Access is included in most Microsoft 365 plans for PC, but not all of them, so check yours.</li>
+        <li><b>iSpring Suite:</b> it's an add-in for PowerPoint, and it needs the <i>Windows</i> version of PowerPoint. So install Microsoft 365 in Windows first, then iSpring. Your Mac PowerPoint won't see it.</li>
+        <li><b>PrintKey 2000:</b> the screenshot tool that refuses to die. Install it as normal. One problem: Mac keyboards don't have a <kbd>Print Screen</kbd> key. In Parallels, use the <i>Devices → Keyboard</i> menu to send it, or assign it a Mac shortcut in Parallels' settings under <i>Shortcuts</i>.</li>
+        <li><b>Anything else:</b> same deal. Download the Windows installer inside Windows and run it.</li>
+      </ul>
+
+      <h3>3. Turn on Coherence (the magic part)</h3>
+      <p>By default, Windows runs in its own window, with its own desktop and taskbar. It works, but it feels like using a PC inside your Mac. Because it is.</p>
+      <p>Switch on <b>Coherence</b> from the Parallels <i>View</i> menu. The Windows desktop disappears and your Windows apps open as normal Mac windows, right next to your Mac apps. Access in your Dock, next to Safari. Cursed, but beautiful.</p>
+      <p>Parallels also puts your Windows apps in a <i>Windows Applications</i> folder in Launchpad and Finder, so you can open Access without ever seeing the Windows Start menu.</p>
+
+      <h3>4. Getting files in and out</h3>
+      <ul>
+        <li>Parallels shares your Mac's Desktop, Documents and Downloads with Windows by default. Save a database in Access, and it's right there in your Mac's Documents. No USB sticks, no emailing yourself.</li>
+        <li>Copy and paste works between Mac and Windows apps, and so does dragging files between them.</li>
+        <li>You can change what's shared in the virtual machine's settings, under <i>Options → Sharing</i>.</li>
+      </ul>
+
+      <h3>5. Tips</h3>
+      <ul>
+        <li><b>Give it enough memory:</b> in the virtual machine's settings, under <i>Hardware</i>, 4&nbsp;GB is the minimum, 8&nbsp;GB if your Mac has 16&nbsp;GB or more.</li>
+        <li><b>Suspend it, don't shut it down:</b> close Windows with suspend and it comes back in seconds, exactly where you left it.</li>
+        <li><b>Take a snapshot:</b> before installing something sketchy, take a snapshot. If it breaks Windows, go back in time. Windows on real PCs wishes it had this.</li>
+        <li><b>Keep it updated:</b> it's still Windows. It still needs updates. Sorry.</li>
+      </ul>
+
+      <div class="callout">
+        <b>Don't want to pay for Parallels?</b> <a href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion" target="_blank" rel="noopener">VMware Fusion</a> is free for personal use and <a href="https://mac.getutm.app" target="_blank" rel="noopener">UTM</a> is free and open source. Both run Windows, but neither is as polished, and nothing does Coherence quite as well. <a href="https://www.codeweavers.com/crossover" target="_blank" rel="noopener">CrossOver</a> runs some Windows apps with no Windows at all. Some. Try your app in its trial first.
+      </div>
+
+      <p class="guide-back"><a href="../guides.html">← all guides</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="wrap"></footer>
+
+<script src="../main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility/dist/sienna-accessibility.umd.js" async></script>
+</body>
+</html>

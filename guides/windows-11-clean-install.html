@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Giotsas — Clean install Windows 11</title>
+<meta name="description" content="How to do a clean install of Windows 11 from a USB stick, and set it up with a local account instead of a Microsoft account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../Main_Style.css">
+<link rel="stylesheet" href="../Header.css">
+<link rel="stylesheet" href="../Footer.css">
+</head>
+<body>
+<header class="nav" data-page="guides"></header>
+
+<main class="wrap">
+  <div class="page subpage" id="page-guide">
+<p class="eyebrow">// format c: --yes-i-am-sure</p>
+    <h2>How to clean install Windows 11</h2>
+    <p class="lede">Your PC is slow, full of bloatware, or it just looks at you funny. Time to nuke it and start fresh, and while we're at it, skip the "you MUST sign in with a Microsoft account" screen. Because no, I mustn't.</p>
+
+    <article class="guide">
+      <div class="callout">
+        <b>Heads up:</b> a clean install deletes <i>everything</i> on the drive. Photos, games, that folder called "new folder (3)". Back it up first, to an external drive or the cloud, and actually open the backup to check it's there. Ask me how I know.
+      </div>
+
+      <h3>What you need</h3>
+      <ul>
+        <li>A USB stick, 8&nbsp;GB or more. It gets wiped too, so not the one with your thesis on it.</li>
+        <li>Another working PC to make the installer on, if you're reinstalling the only one you have.</li>
+        <li>About an hour. More if a cat is involved.</li>
+        <li>A product key, but only if this PC never had Windows 10 or 11 activated. If it did, Windows remembers your hardware and reactivates by itself once it's online.</li>
+      </ul>
+
+      <h3>1. Make the USB installer</h3>
+      <ol>
+        <li>Go to <a href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener">microsoft.com/software-download/windows11</a>. The real one, not "free-windows-11-download-totally-legit.ru".</li>
+        <li>Under <i>Create Windows 11 Installation Media</i>, download the Media Creation Tool and run it.</li>
+        <li>Pick your language, choose <i>USB flash drive</i>, select your stick, and go make a coffee while it downloads.</li>
+      </ol>
+
+      <h3>2. Boot from the USB</h3>
+      <ol>
+        <li>Plug the stick into the PC you're reinstalling and restart it.</li>
+        <li>While it starts, mash the boot menu key. Every manufacturer picked a different one, because of course they did: usually <kbd>F12</kbd>, <kbd>F11</kbd>, <kbd>F9</kbd>, <kbd>F8</kbd> or <kbd>Esc</kbd>.</li>
+        <li>Pick the USB stick from the list. Not there? Go into the BIOS/UEFI (usually <kbd>F2</kbd> or <kbd>Del</kbd>) and move USB to the top of the boot order.</li>
+      </ol>
+
+      <h3>3. Run Windows Setup</h3>
+      <ol>
+        <li>Choose your language and keyboard layout, then <i>Next</i>.</li>
+        <li>Choose <i>Install Windows 11</i> and tick the box that says everything will be deleted. Yes, really. You backed up, right?</li>
+        <li>On the product key screen, click <i>I don't have a product key</i> if the PC was activated before.</li>
+        <li>Pick the edition your license is for (you have one eh *wink wink*), usually <i>Home</i> or <i>Pro</i>. Pick the wrong one and it won't activate.</li>
+        <li>Accept the license terms you definitely read.</li>
+      </ol>
+
+      <h3>4. Wipe the drive and install</h3>
+      <ol>
+        <li>You'll see a list of drives and partitions. Find the drive Windows is going on. It's usually <i>Drive 0</i>, but check the size so you don't wipe your 4&nbsp;TB backup drive by accident.</li>
+        <li>Select each partition on <b>that drive only</b> and click <i>Delete</i> until it's one big block of <i>Unallocated Space</i>. Very satisfying.</li>
+        <li>Select the unallocated space and click <i>Next</i>. Windows makes the partitions it needs by itself.</li>
+        <li>Wait. It restarts a few times. Unplug the USB once it reboots into setup, or you'll end up back at step 3 wondering what went wrong.</li>
+      </ol>
+
+      <h3>5. Tell the Microsoft account to go away</h3>
+      <p>Setup asks for your country and keyboard, then insists you sign in with a Microsoft account. Here's the secret handshake:</p>
+      <ol>
+        <li>On the sign-in or network screen, press <kbd>Shift</kbd> + <kbd>F10</kbd>. A Command Prompt pops up out of nowhere. On some laptops it's <kbd>Fn</kbd> + <kbd>Shift</kbd> + <kbd>F10</kbd>.</li>
+        <li>Type this and hit <kbd>Enter</kbd>:
+          <pre><code>start ms-cxh:\\localonly</code></pre>
+        </li>
+        <li>A <i>Create a user for this PC</i> window appears. Pick a username and password, then answer the three security questions. Remember the answers, they're how you get back in when you forget the password.</li>
+        <li>Close the Command Prompt and finish setup. Say no to every "help us improve" toggle, Microsoft will live.</li>
+      </ol>
+      <div class="callout">
+        <b>If the command does nothing:</b> Microsoft keeps patching these tricks in newer versions, it's a whole cat-and-mouse thing. Plan B: make the USB with <a href="https://rufus.ie" target="_blank" rel="noopener">Rufus</a> instead, using a Windows 11 ISO from the same Microsoft page. When you click <i>Start</i>, Rufus asks what to customize: tick <i>Remove requirement for an online Microsoft account</i>.
+      </div>
+
+      <h3>6. After the install</h3>
+      <ol>
+        <li>Connect to the internet and run <i>Settings → Windows Update</i> until it says you're up to date. It'll take a few rounds. It always takes a few rounds.</li>
+        <li>Install the drivers from your PC or motherboard manufacturer's support page, especially chipset, graphics and Wi-Fi.</li>
+        <li>Check <i>Settings → System → Activation</i> says Windows is activated.</li>
+        <li>Copy your files back from the backup. Enjoy the fresh-PC speed while it lasts.</li>
+      </ol>
+
+      <p class="guide-back"><a href="../guides.html">← all guides</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="wrap"></footer>
+
+<script src="../main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility/dist/sienna-accessibility.umd.js" async></script>
+</body>
+</html>

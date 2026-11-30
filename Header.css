@@ -29,6 +29,7 @@ header.nav{
 .brand .dot{color:var(--accent);}
 nav.links{
   display:flex;
+  flex-wrap:wrap;
   gap:4px;
   font-family:var(--mono);
   font-size:12.5px;

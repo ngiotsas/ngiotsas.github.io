@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Giotsas — Make Finder better</title>
+<meta name="description" content="Settings, shortcuts and Terminal tweaks that make macOS Finder less annoying.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../Main_Style.css">
+<link rel="stylesheet" href="../Header.css">
+<link rel="stylesheet" href="../Footer.css">
+</head>
+<body>
+<header class="nav" data-page="guides"></header>
+
+<main class="wrap">
+  <div class="page subpage" id="page-guide">
+<p class="eyebrow">// killall Finder</p>
+    <h2>How to make Finder better (because it's bad)</h2>
+    <p class="lede">Finder is the one part of macOS that feels like it was designed by someone who has never used a file. It hides your file extensions, searches your whole Mac when you wanted one folder, and won't let you cut and paste. Let's fix what we can.</p>
+
+    <article class="guide">
+
+      <h3>1. Fix the settings</h3>
+      <p>Open Finder, then <i>Finder → Settings</i> (<kbd>⌘</kbd> + <kbd>,</kbd>). Ten seconds of clicking, a lot less suffering.</p>
+      <ul>
+        <li><b>General → New Finder windows show:</b> pick your home folder or Downloads, anything but <i>Recents</i>. Recents is a random pile of files and nobody asked for it.</li>
+        <li><b>Sidebar:</b> tick your home folder and <i>Hard disks</i>. Yes, your Mac has a hard drive, Apple just doesn't want you to know.</li>
+        <li><b>Advanced → Show all filename extensions:</b> on. Is it <code>invoice.pdf</code> or <code>invoice.pdf.app</code>? Now you'll know.</li>
+        <li><b>Advanced → Show warning before changing an extension:</b> off. Yes, I'm sure I want <code>.txt</code> to be <code>.md</code>.</li>
+        <li><b>Advanced → Keep folders on top:</b> tick both. Folders first, files after, like a normal file manager.</li>
+        <li><b>Advanced → When performing a search:</b> <i>Search the Current Folder</i>. Searching the whole Mac by default is how you find 400 files called <code>README</code>.</li>
+      </ul>
+
+      <h3>2. Turn on the bars Apple hid</h3>
+      <ul>
+        <li><b>Path bar:</b> <i>View → Show Path Bar</i> (<kbd>⌥</kbd> + <kbd>⌘</kbd> + <kbd>P</kbd>). Shows where you actually are, and you can double-click any folder in it to jump there.</li>
+        <li><b>Status bar:</b> <i>View → Show Status Bar</i> (<kbd>⌘</kbd> + <kbd>/</kbd>). Shows how many items are in the folder and how much disk space is left.</li>
+      </ul>
+
+      <h3>3. Use list view everywhere</h3>
+      <ol>
+        <li>Open any folder and press <kbd>⌘</kbd> + <kbd>2</kbd> for list view.</li>
+        <li>Press <kbd>⌘</kbd> + <kbd>J</kbd> to open View Options. Tick <i>Always open in list view</i>, turn on <i>Calculate all sizes</i> if you want folder sizes, and pick the columns you want.</li>
+        <li>Click <i>Use as Defaults</i> at the bottom. Finder might still forget for some folders, because Finder.</li>
+      </ol>
+
+      <h3>4. Shortcuts that should be on the box</h3>
+      <ul>
+        <li><b>Cut and paste (yes, it exists):</b> copy with <kbd>⌘</kbd> + <kbd>C</kbd>, then paste with <kbd>⌥</kbd> + <kbd>⌘</kbd> + <kbd>V</kbd> to move the file instead of copying it. Hidden in plain sight, very Apple.</li>
+        <li><b>Show hidden files:</b> <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>.</kbd>, and press it again to hide them. Hello, <code>.git</code>.</li>
+        <li><b>Go to any folder by typing the path:</b> <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>G</kbd>, then type something like <code>~/Library</code>.</li>
+        <li><b>Copy a file's full path:</b> select it and press <kbd>⌥</kbd> + <kbd>⌘</kbd> + <kbd>C</kbd>. Paste it straight into Terminal.</li>
+        <li><b>Preview anything:</b> select it and press <kbd>Space</kbd>. Quick Look is the one part of Finder that's actually great.</li>
+        <li><b>Tabs:</b> <kbd>⌘</kbd> + <kbd>T</kbd>. Stop opening twelve Finder windows.</li>
+        <li><b>Delete right away, skipping the Trash:</b> <kbd>⌥</kbd> + <kbd>⌘</kbd> + <kbd>⌫</kbd>. No undo, so be sure.</li>
+      </ul>
+
+      <h3>5. Terminal tweaks</h3>
+      <p>For the stuff Apple didn't put in Settings at all. Open Terminal and paste these in.</p>
+      <p>Show the full folder path in the window title:</p>
+      <pre><code>defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
+killall Finder</code></pre>
+      <p>Stop Finder littering <code>.DS_Store</code> files all over network shares and USB drives (your Windows and Linux friends will thank you, and I have <a href="ds-store-rant.html">feelings about this</a>):</p>
+      <pre><code>defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
+defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
+killall Finder</code></pre>
+      <p>Changed your mind? Run the same <code>defaults write</code> line with <code>false</code> instead of <code>true</code>, then <code>killall Finder</code> again.</p>
+
+      <div class="callout">
+        <b>Still hate it?</b> Fair. Apps like <a href="https://binarynights.com" target="_blank" rel="noopener">ForkLift</a> and <a href="https://cocoatech.io" target="_blank" rel="noopener">Path Finder</a> replace Finder for most things, with dual panes and real cut and paste. They cost money, but so does your sanity.
+      </div>
+
+      <p class="guide-back"><a href="../guides.html">← all guides</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="wrap"></footer>
+
+<script src="../main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility/dist/sienna-accessibility.umd.js" async></script>
+</body>
+</html>

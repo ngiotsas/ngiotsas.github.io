@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Giotsas — Custom nameservers on Stablepoint</title>
+<meta name="description" content="How to set up your own branded nameservers (ns1/ns2.yourdomain) for a Stablepoint cPanel reseller account: glue records, A records, WHM and checking it with dig.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../Main_Style.css">
+<link rel="stylesheet" href="../Header.css">
+<link rel="stylesheet" href="../Footer.css">
+</head>
+<body>
+<header class="nav" data-page="guides"></header>
+
+<main class="wrap">
+  <div class="page subpage" id="page-guide">
+<p class="eyebrow">// dig ns yourhosting.com +short</p>
+    <h2>How to set up custom cPanel nameservers on a Stablepoint reseller</h2>
+    <p class="lede">You're a reseller now. You have clients. You have a brand. And your clients' domains point at someone else's nameservers. Let's fix that so they see <code>ns1.yourhosting.com</code> instead.</p>
+
+    <article class="guide">
+
+      <h3>How it works (the 30-second version)</h3>
+      <p>Your nameservers are just hostnames, like <code>ns1.yourhosting.com</code>, that point at the IP addresses of the real DNS servers behind your Stablepoint reseller account. So you're not running new DNS servers, you're putting your name on the front door.</p>
+      <p>There's one catch: chicken, meet egg. To find <code>ns1.yourhosting.com</code>, the internet has to ask the nameservers for <code>yourhosting.com</code>... which is <code>ns1.yourhosting.com</code>. So the registry holds the IPs directly. Those are called <b>glue records</b>, and they're the step everyone forgets.</p>
+
+      <h3>What you need</h3>
+      <ul>
+        <li>A Stablepoint reseller account with WHM access.</li>
+        <li>A domain for your brand (I'll use <code>yourhosting.com</code>), with access to the registrar it's registered at.</li>
+        <li>The IP addresses your nameservers should point at. These come from Stablepoint: check your welcome email or ask their support which IPs to use for private nameservers. Get IPv6 too if they have it, it's not 2005.</li>
+      </ul>
+
+      <h3>1. Register the glue records at your registrar</h3>
+      <ol>
+        <li>Log in to wherever <code>yourhosting.com</code> is registered.</li>
+        <li>Find the section for registering nameservers. Every registrar calls it something different, because of course: <i>Private Nameservers</i>, <i>Child Nameservers</i>, <i>Host Records</i>, <i>Glue Records</i>, <i>Register a Nameserver</i>...</li>
+        <li>Create <code>ns1.yourhosting.com</code> with the first IP, and <code>ns2.yourhosting.com</code> with the second.</li>
+      </ol>
+      <p>Only got one IP? You can point both at it, but then ns2 is less "backup" and more "ns1 wearing a hat".</p>
+
+      <h3>2. Add the A records</h3>
+      <p>The glue lives at the registry. You also need normal DNS records for the same names, in the zone for <code>yourhosting.com</code>:</p>
+      <pre><code>ns1.yourhosting.com.   A      &lt;first IP&gt;
+ns2.yourhosting.com.   A      &lt;second IP&gt;</code></pre>
+      <p>(Plus <code>AAAA</code> records if you have IPv6 addresses.) If <code>yourhosting.com</code> is hosted on your reseller account, add these in cPanel's <i>Zone Editor</i> for that domain, or in WHM under <i>DNS Functions → Edit DNS Zone</i>. They must match the glue records exactly.</p>
+
+      <h3>3. Set the nameservers in WHM</h3>
+      <p>This tells WHM what to put in the DNS zones of new accounts you create, so your clients get your nameservers by default.</p>
+      <ol>
+        <li>Log in to WHM.</li>
+        <li>Find where your reseller nameservers are set. On cPanel this lives in <i>Edit Reseller Nameservers and Privileges</i>, which is normally something only the host can change. If you don't see an option for it in your WHM, open a ticket with Stablepoint and ask them to set <code>ns1.yourhosting.com</code> and <code>ns2.yourhosting.com</code> as your reseller nameservers.</li>
+        <li>Make sure your hosting packages and new accounts use them.</li>
+      </ol>
+
+      <h3>4. Point your clients' domains at them</h3>
+      <p>At each client domain's registrar, change the nameservers to <code>ns1.yourhosting.com</code> and <code>ns2.yourhosting.com</code>. Accounts you created before this still have the old nameservers in their zones, and their domains still point at the old ones, so move them over one by one. Yes, by hand. Make a list.</p>
+      <p>Don't forget your own domain, <code>yourhosting.com</code>. It can use its own nameservers, that's exactly what the glue records are for.</p>
+
+      <h3>5. Check it actually works</h3>
+      <p>Don't trust the registrar's green tick. Trust <code>dig</code>.</p>
+      <p>Do the names resolve?</p>
+      <pre><code>dig +short A ns1.yourhosting.com
+dig +short A ns2.yourhosting.com</code></pre>
+      <p>Is the glue at the registry? (For <code>.com</code> and <code>.net</code>, ask the registry's servers directly.)</p>
+      <pre><code>dig +norec @a.gtld-servers.net ns1.yourhosting.com A</code></pre>
+      <p>You want to see your IP in the <code>ADDITIONAL</code> section. Then, does a client domain point at you?</p>
+      <pre><code>dig +short NS clientdomain.com</code></pre>
+      <p>Changes at the registry are usually quick, but resolvers might hold onto old answers for up to a day or two. Don't panic, go water a plant.</p>
+
+      <div class="callout">
+        <b>Things that will bite you:</b> glue IPs that don't match your A records; only setting it up for new accounts and forgetting the old ones; and changing the server IPs later without updating the glue. If your nameservers ever stop resolving, every client domain on them goes down with them. No pressure.
+      </div>
+
+      <p class="guide-back"><a href="../guides.html">← all guides</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="wrap"></footer>
+
+<script src="../main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility/dist/sienna-accessibility.umd.js" async></script>
+</body>
+</html>

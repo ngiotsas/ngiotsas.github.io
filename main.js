@@ -7,20 +7,30 @@
   var PAGES = [
     { key: 'home',    href: 'index.html',   label: 'home',    port: ':7'   },
     { key: 'work',    href: 'work.html',    label: 'work',    port: ':443' },
+    { key: 'guides',  href: 'guides.html',  label: 'guides',  port: ':70'  },
     { key: 'about',   href: 'about.html',   label: 'about',   port: ':22'  },
     { key: 'contact', href: 'contact.html', label: 'contact', port: ':25'  }
   ];
 
+  // Pages in subfolders (e.g. guides/) load this as ../main.js, so build nav links
+  // relative to wherever this script lives instead of the current page.
+  var BASE = '';
+  try {
+    BASE = document.currentScript.src.replace(/main\.js([?#].*)?$/, '');
+  } catch (e) {
+    /* no-op: fall back to page-relative links */
+  }
+
   function buildHeaderHTML(activeKey) {
     var links = PAGES.map(function (p) {
       var cls = p.key === activeKey ? ' class="active"' : '';
-      return '<a href="' + p.href + '" data-nav="' + p.key + '"' + cls + '>' +
+      return '<a href="' + BASE + p.href + '" data-nav="' + p.key + '"' + cls + '>' +
         '<span class="port">' + p.port + '</span> ' + p.label + '</a>';
     }).join('\n      ');
 
     return (
       '<div class="wrap nav-inner">\n' +
-      '    <a class="brand" href="index.html" data-nav="home">nick<span class="dot">.</span>giotsas</a>\n' +
+      '    <a class="brand" href="' + BASE + 'index.html" data-nav="home">nick<span class="dot">.</span>giotsas</a>\n' +
       '    <nav class="links">\n      ' + links + '\n    </nav>\n' +
       '  </div>'
     );
