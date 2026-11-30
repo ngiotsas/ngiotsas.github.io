@@ -1,0 +1,102 @@
+% How to make Finder better (because it's bad) -- Nick Giotsas
+% Web version: https://ngiotsas.github.io/guides/make-finder-better.html
+% Build: pdflatex make-finder-better.tex  (or tectonic)
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{0E9F6E}
+\definecolor{accent2}{HTML}{C2410C}
+\definecolor{muted}{HTML}{5B6B66}
+\definecolor{rule}{HTML}{D7DBD5}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em,topsep=0.2em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.2em}
+
+\newcommand{\kbd}[1]{{\setlength{\fboxsep}{1.5pt}\fbox{\ttfamily\small #1}}}
+\newcommand{\ui}[1]{\textit{#1}}
+\DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\small,frame=single,framesep=2.5mm,rulecolor=\color{rule}}
+\newtcolorbox{callout}[1]{colback=accent2!4,colframe=accent2,boxrule=0pt,leftrule=3pt,arc=2pt,fontupper=\small,before upper={\textbf{\color{accent2}#1}\enspace}}
+\newcommand{\guidetitle}[4]{%
+  {\color{accent2}\ttfamily\small #1\par}\vspace{0.2em}
+  {\LARGE\bfseries #2\par}\vspace{0.5em}
+  {\color{muted}#3\par}\vspace{0.3em}
+  {\small\color{muted}Nick Giotsas \textperiodcentered\ \href{#4}{web version}\par}
+  {\color{rule}\rule{\linewidth}{0.4pt}}\par}
+
+\begin{document}
+
+\guidetitle{// killall Finder}{How to make Finder better (because it's bad)}
+{Finder is the one part of macOS that feels like it was designed by someone who has never used a file. It hides your file extensions, searches your whole Mac when you wanted one folder, and won't let you cut and paste. Let's fix what we can.}
+{https://ngiotsas.github.io/guides/make-finder-better.html}
+
+\section{1. Fix the settings}
+Open Finder, then \ui{Finder $\rightarrow$ Settings} (\kbd{Cmd} + \kbd{,}). Ten seconds of clicking, a lot less suffering.
+\begin{itemize}
+  \item \textbf{General $\rightarrow$ New Finder windows show:} pick your home folder or Downloads, anything but \ui{Recents}. Recents is a random pile of files and nobody asked for it.
+  \item \textbf{Sidebar:} tick your home folder and \ui{Hard disks}. Yes, your Mac has a hard drive, Apple just doesn't want you to know.
+  \item \textbf{Advanced $\rightarrow$ Show all filename extensions:} on. Is it \texttt{invoice.pdf} or \texttt{invoice.pdf.app}? Now you'll know.
+  \item \textbf{Advanced $\rightarrow$ Show warning before changing an extension:} off. Yes, I'm sure I want \texttt{.txt} to be \texttt{.md}.
+  \item \textbf{Advanced $\rightarrow$ Keep folders on top:} tick both. Folders first, files after, like a normal file manager.
+  \item \textbf{Advanced $\rightarrow$ When performing a search:} \ui{Search the Current Folder}. Searching the whole Mac by default is how you find 400 files called \texttt{README}.
+\end{itemize}
+
+\section{2. Turn on the bars Apple hid}
+\begin{itemize}
+  \item \textbf{Path bar:} \ui{View $\rightarrow$ Show Path Bar} (\kbd{Option} + \kbd{Cmd} + \kbd{P}). Shows where you actually are, and you can double-click any folder in it to jump there.
+  \item \textbf{Status bar:} \ui{View $\rightarrow$ Show Status Bar} (\kbd{Cmd} + \kbd{/}). Shows how many items are in the folder and how much disk space is left.
+\end{itemize}
+
+\section{3. Use list view everywhere}
+\begin{enumerate}
+  \item Open any folder and press \kbd{Cmd} + \kbd{2} for list view.
+  \item Press \kbd{Cmd} + \kbd{J} to open View Options. Tick \ui{Always open in list view}, turn on \ui{Calculate all sizes} if you want folder sizes, and pick the columns you want.
+  \item Click \ui{Use as Defaults} at the bottom. Finder might still forget for some folders, because Finder.
+\end{enumerate}
+
+\section{4. Shortcuts that should be on the box}
+\begin{itemize}
+  \item \textbf{Cut and paste (yes, it exists):} copy with \kbd{Cmd} + \kbd{C}, then paste with \kbd{Option} + \kbd{Cmd} + \kbd{V} to move the file instead of copying it. Hidden in plain sight, very Apple.
+  \item \textbf{Show hidden files:} \kbd{Shift} + \kbd{Cmd} + \kbd{.}, and press it again to hide them. Hello, \texttt{.git}.
+  \item \textbf{Go to any folder by typing the path:} \kbd{Shift} + \kbd{Cmd} + \kbd{G}, then type something like \texttt{\textasciitilde/Library}.
+  \item \textbf{Copy a file's full path:} select it and press \kbd{Option} + \kbd{Cmd} + \kbd{C}. Paste it straight into Terminal.
+  \item \textbf{Preview anything:} select it and press \kbd{Space}. Quick Look is the one part of Finder that's actually great.
+  \item \textbf{Tabs:} \kbd{Cmd} + \kbd{T}. Stop opening twelve Finder windows.
+  \item \textbf{Delete right away, skipping the Trash:} \kbd{Option} + \kbd{Cmd} + \kbd{Delete}. No undo, so be sure.
+\end{itemize}
+
+\section{5. Terminal tweaks}
+For the stuff Apple didn't put in Settings at all. Open Terminal and paste these in.
+
+Show the full folder path in the window title:
+\begin{code}
+defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
+killall Finder
+\end{code}
+
+Stop Finder littering \texttt{.DS\_Store} files all over network shares and USB drives (your Windows and Linux friends will thank you, and I have \href{https://ngiotsas.github.io/guides/ds-store-rant.html}{feelings about this}):
+\begin{code}
+defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
+defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
+killall Finder
+\end{code}
+
+Changed your mind? Run the same \texttt{defaults write} line with \texttt{false} instead of \texttt{true}, then \texttt{killall Finder} again.
+
+\begin{callout}{Still hate it?}
+Fair. Apps like \href{https://binarynights.com}{ForkLift} and \href{https://cocoatech.io}{Path Finder} replace Finder for most things, with dual panes and real cut and paste. They cost money, but so does your sanity.
+\end{callout}
+
+\end{document}

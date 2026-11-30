@@ -1,0 +1,114 @@
+% How to run a local LLM -- Nick Giotsas
+% Web version: https://ngiotsas.github.io/guides/run-a-local-llm.html
+% Build: pdflatex run-a-local-llm.tex  (or tectonic)
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{0E9F6E}
+\definecolor{accent2}{HTML}{C2410C}
+\definecolor{muted}{HTML}{5B6B66}
+\definecolor{rule}{HTML}{D7DBD5}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em,topsep=0.2em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.2em}
+
+\newcommand{\kbd}[1]{{\setlength{\fboxsep}{1.5pt}\fbox{\ttfamily\small #1}}}
+\newcommand{\ui}[1]{\textit{#1}}
+\DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\small,frame=single,framesep=2.5mm,rulecolor=\color{rule}}
+\newtcolorbox{callout}[1]{colback=accent2!4,colframe=accent2,boxrule=0pt,leftrule=3pt,arc=2pt,fontupper=\small,before upper={\textbf{\color{accent2}#1}\enspace}}
+\newcommand{\guidetitle}[4]{%
+  {\color{accent2}\ttfamily\small #1\par}\vspace{0.2em}
+  {\LARGE\bfseries #2\par}\vspace{0.5em}
+  {\color{muted}#3\par}\vspace{0.3em}
+  {\small\color{muted}Nick Giotsas \textperiodcentered\ \href{#4}{web version}\par}
+  {\color{rule}\rule{\linewidth}{0.4pt}}\par}
+
+\begin{document}
+
+\guidetitle{// ollama run --no-cloud-thanks}{How to run a local LLM}
+{Your own AI, on your own computer. No subscription, no rate limits, and nothing you type leaves the machine. It won't beat the big cloud models, but it's free, it works offline, and it never tells you it's ``at capacity''.}
+{https://ngiotsas.github.io/guides/run-a-local-llm.html}
+
+\section{Can my computer handle it?}
+Memory is what matters. The model has to fit in your GPU's memory (VRAM), or on a Mac with Apple Silicon, in your normal RAM, since it's shared. Rough guide:
+\begin{itemize}
+  \item \textbf{8~GB:} small models, around 3--4 billion parameters (``3B'', ``4B''). Fine for quick questions and summaries.
+  \item \textbf{16~GB:} 7--14B models. The sweet spot. Genuinely useful.
+  \item \textbf{32~GB or more:} 20--30B+ models. Now we're talking.
+\end{itemize}
+Rule of thumb: a model needs a bit over half a gigabyte per billion parameters, plus some room to breathe. No GPU? It still runs on the CPU, just slowly. Like, make-a-coffee slowly.
+
+\section{1. Install Ollama}
+\href{https://ollama.com}{Ollama} downloads models and runs them for you, with one command. It's free and open source.
+\begin{itemize}
+  \item \textbf{macOS and Windows:} download the installer from \url{https://ollama.com/download} and run it.
+  \item \textbf{Linux:}
+\begin{code}
+curl -fsSL https://ollama.com/install.sh | sh
+\end{code}
+  (Yes, piping a script from the internet into your shell. Read it first if that makes you itchy. It made me itchy.)
+\end{itemize}
+
+\section{2. Pick a model and run it}
+Browse \url{https://ollama.com/library}. New models come out basically every week, so check what's popular there rather than trusting any guide (including this one). Each model page lists its sizes; pick one that fits your memory from the list above.
+
+Then open a terminal and run it. For example, Google's Gemma 3:
+\begin{code}
+ollama run gemma3
+\end{code}
+The first time, it downloads the model (a few gigabytes, so maybe not on hotel Wi-Fi). Then you get a prompt and can just start typing. Type \texttt{/bye} to quit.
+
+Want a specific size? Add it after a colon, like \texttt{gemma3:12b}.
+
+\section{3. Useful commands}
+\begin{itemize}
+  \item \texttt{ollama list}: what you've downloaded.
+  \item \texttt{ollama pull <model>}: download without starting a chat.
+  \item \texttt{ollama ps}: what's loaded in memory right now.
+  \item \texttt{ollama rm <model>}: delete one. Models are big and your disk is not infinite.
+\end{itemize}
+
+\section{4. Get a proper chat window}
+The terminal is fine, but if you want something that looks like ChatGPT, with chat history and file uploads:
+\begin{itemize}
+  \item \textbf{Ollama's own app} on macOS and Windows has a basic chat window built in.
+  \item \textbf{\href{https://lmstudio.ai}{LM Studio}} is a whole separate app with its own model browser. Good if you'd rather not touch the terminal at all, and it can replace Ollama entirely.
+  \item \textbf{\href{https://openwebui.com}{Open WebUI}} runs in your browser and talks to Ollama. With Docker installed:
+\begin{code}
+docker run -d -p 3000:8080 \
+  --add-host=host.docker.internal:host-gateway \
+  -v open-webui:/app/backend/data \
+  --name open-webui ghcr.io/open-webui/open-webui:main
+\end{code}
+  Then open \url{http://localhost:3000}.
+\end{itemize}
+
+\section{5. Use it from your own code}
+Ollama runs a local API on port 11434, which is where it gets fun:
+\begin{code}
+curl http://localhost:11434/api/generate -d '{
+  "model": "gemma3",
+  "prompt": "Explain DNS like I am a cat",
+  "stream": false
+}'
+\end{code}
+It also speaks the OpenAI-style API at \url{http://localhost:11434/v1}, so a lot of apps and libraries that expect OpenAI work if you point them there. Any API key works, it doesn't check.
+
+\begin{callout}{Keep it local:}
+By default Ollama only listens on your own machine (\texttt{127.0.0.1}). If you open it up to your network, anyone who can reach that port can use your GPU. Put it behind a firewall or a reverse proxy with auth, not straight on the internet. Please. I've seen the Shodan results.
+\end{callout}
+
+\end{document}

@@ -1,0 +1,112 @@
+% How to clean install Windows 11 -- Nick Giotsas
+% Web version: https://ngiotsas.github.io/guides/windows-11-clean-install.html
+% Build: pdflatex windows-11-clean-install.tex  (or tectonic)
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{0E9F6E}
+\definecolor{accent2}{HTML}{C2410C}
+\definecolor{muted}{HTML}{5B6B66}
+\definecolor{rule}{HTML}{D7DBD5}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em,topsep=0.2em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.2em}
+
+\newcommand{\kbd}[1]{{\setlength{\fboxsep}{1.5pt}\fbox{\ttfamily\small #1}}}
+\newcommand{\ui}[1]{\textit{#1}}
+\DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\small,frame=single,framesep=2.5mm,rulecolor=\color{rule}}
+\newtcolorbox{callout}[1]{colback=accent2!4,colframe=accent2,boxrule=0pt,leftrule=3pt,arc=2pt,fontupper=\small,before upper={\textbf{\color{accent2}#1}\enspace}}
+\newcommand{\guidetitle}[4]{%
+  {\color{accent2}\ttfamily\small #1\par}\vspace{0.2em}
+  {\LARGE\bfseries #2\par}\vspace{0.5em}
+  {\color{muted}#3\par}\vspace{0.3em}
+  {\small\color{muted}Nick Giotsas \textperiodcentered\ \href{#4}{web version}\par}
+  {\color{rule}\rule{\linewidth}{0.4pt}}\par}
+
+\begin{document}
+
+\guidetitle{// format c: --yes-i-am-sure}{How to clean install Windows 11}
+{Your PC is slow, full of bloatware, or it just looks at you funny. Time to nuke it and start fresh, and while we're at it, skip the ``you MUST sign in with a Microsoft account'' screen. Because no, I mustn't.}
+{https://ngiotsas.github.io/guides/windows-11-clean-install.html}
+
+\begin{callout}{Heads up:}
+A clean install deletes \emph{everything} on the drive. Photos, games, that folder called ``new folder (3)''. Back it up first, to an external drive or the cloud, and actually open the backup to check it's there. Ask me how I know.
+\end{callout}
+
+\section{What you need}
+\begin{itemize}
+  \item A USB stick, 8~GB or more. It gets wiped too, so not the one with your thesis on it.
+  \item Another working PC to make the installer on, if you're reinstalling the only one you have.
+  \item About an hour. More if a cat is involved.
+  \item A product key, but only if this PC never had Windows 10 or 11 activated. If it did, Windows remembers your hardware and reactivates by itself once it's online.
+\end{itemize}
+
+\section{1. Make the USB installer}
+\begin{enumerate}
+  \item Go to \url{https://www.microsoft.com/software-download/windows11}. The real one, not ``free-windows-11-download-totally-legit.ru''.
+  \item Under \ui{Create Windows 11 Installation Media}, download the Media Creation Tool and run it.
+  \item Pick your language, choose \ui{USB flash drive}, select your stick, and go make a coffee while it downloads.
+\end{enumerate}
+
+\section{2. Boot from the USB}
+\begin{enumerate}
+  \item Plug the stick into the PC you're reinstalling and restart it.
+  \item While it starts, mash the boot menu key. Every manufacturer picked a different one, because of course they did: usually \kbd{F12}, \kbd{F11}, \kbd{F9}, \kbd{F8} or \kbd{Esc}.
+  \item Pick the USB stick from the list. Not there? Go into the BIOS/UEFI (usually \kbd{F2} or \kbd{Del}) and move USB to the top of the boot order.
+\end{enumerate}
+
+\section{3. Run Windows Setup}
+\begin{enumerate}
+  \item Choose your language and keyboard layout, then \ui{Next}.
+  \item Choose \ui{Install Windows 11} and tick the box that says everything will be deleted. Yes, really. You backed up, right?
+  \item On the product key screen, click \ui{I don't have a product key} if the PC was activated before.
+  \item Pick the edition your license is for (you have one eh *wink wink*), usually \ui{Home} or \ui{Pro}. Pick the wrong one and it won't activate.
+  \item Accept the license terms you definitely read.
+\end{enumerate}
+
+\section{4. Wipe the drive and install}
+\begin{enumerate}
+  \item You'll see a list of drives and partitions. Find the drive Windows is going on. It's usually \ui{Drive 0}, but check the size so you don't wipe your 4~TB backup drive by accident.
+  \item Select each partition on \textbf{that drive only} and click \ui{Delete} until it's one big block of \ui{Unallocated Space}. Very satisfying.
+  \item Select the unallocated space and click \ui{Next}. Windows makes the partitions it needs by itself.
+  \item Wait. It restarts a few times. Unplug the USB once it reboots into setup, or you'll end up back at step 3 wondering what went wrong.
+\end{enumerate}
+
+\section{5. Tell the Microsoft account to go away}
+Setup asks for your country and keyboard, then insists you sign in with a Microsoft account. Here's the secret handshake:
+\begin{enumerate}
+  \item On the sign-in or network screen, press \kbd{Shift} + \kbd{F10}. A Command Prompt pops up out of nowhere. On some laptops it's \kbd{Fn} + \kbd{Shift} + \kbd{F10}.
+  \item Type this and hit \kbd{Enter}:
+\begin{code}
+start ms-cxh:\\localonly
+\end{code}
+  \item A \ui{Create a user for this PC} window appears. Pick a username and password, then answer the three security questions. Remember the answers, they're how you get back in when you forget the password.
+  \item Close the Command Prompt and finish setup. Say no to every ``help us improve'' toggle, Microsoft will live.
+\end{enumerate}
+
+\begin{callout}{If the command does nothing:}
+Microsoft keeps patching these tricks in newer versions, it's a whole cat-and-mouse thing. Plan B: make the USB with \href{https://rufus.ie}{Rufus} instead, using a Windows 11 ISO from the same Microsoft page. When you click \ui{Start}, Rufus asks what to customize: tick \ui{Remove requirement for an online Microsoft account}.
+\end{callout}
+
+\section{6. After the install}
+\begin{enumerate}
+  \item Connect to the internet and run \ui{Settings $\rightarrow$ Windows Update} until it says you're up to date. It'll take a few rounds. It always takes a few rounds.
+  \item Install the drivers from your PC or motherboard manufacturer's support page, especially chipset, graphics and Wi-Fi.
+  \item Check \ui{Settings $\rightarrow$ System $\rightarrow$ Activation} says Windows is activated.
+  \item Copy your files back from the backup. Enjoy the fresh-PC speed while it lasts.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,94 @@
+% .DS_Store: a rant -- Nick Giotsas
+% Web version: https://ngiotsas.github.io/guides/ds-store-rant.html
+% Build: pdflatex ds-store-rant.tex  (or tectonic)
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{0E9F6E}
+\definecolor{accent2}{HTML}{C2410C}
+\definecolor{muted}{HTML}{5B6B66}
+\definecolor{rule}{HTML}{D7DBD5}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em,topsep=0.2em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.2em}
+
+\newcommand{\kbd}[1]{{\setlength{\fboxsep}{1.5pt}\fbox{\ttfamily\small #1}}}
+\newcommand{\ui}[1]{\textit{#1}}
+\DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\small,frame=single,framesep=2.5mm,rulecolor=\color{rule}}
+\newtcolorbox{callout}[1]{colback=accent2!4,colframe=accent2,boxrule=0pt,leftrule=3pt,arc=2pt,fontupper=\small,before upper={\textbf{\color{accent2}#1}\enspace}}
+\newcommand{\guidetitle}[4]{%
+  {\color{accent2}\ttfamily\small #1\par}\vspace{0.2em}
+  {\LARGE\bfseries #2\par}\vspace{0.5em}
+  {\color{muted}#3\par}\vspace{0.3em}
+  {\small\color{muted}Nick Giotsas \textperiodcentered\ \href{#4}{web version}\par}
+  {\color{rule}\rule{\linewidth}{0.4pt}}\par}
+
+\begin{document}
+
+\guidetitle{// find / -name .DS\_Store \textbar\ wc -l}{.DS\_Store: a rant}
+{There is a file on your Mac that you never made, never asked for, and will never open. It's in every folder you've ever looked at. And it is coming with you, everywhere you go.}
+{https://ngiotsas.github.io/guides/ds-store-rant.html}
+
+\section{What even is it}
+\texttt{.DS\_Store} stands for ``Desktop Services Store''. Every time you open a folder in Finder, Finder quietly drops one in there to remember how you like that folder to look: icon positions, list or grid view, sort order, window size, background colour.
+
+Window size. Of a folder. In a hidden file. In \emph{every} folder.
+
+Because it starts with a dot, macOS hides it from you, so you never see it. You know who does see it? Everyone else.
+
+\section{Where it ends up}
+\begin{itemize}
+  \item \textbf{Your git repos.} You run \texttt{git add .}, push, and congratulations, the whole internet now knows how you arranged the icons in \texttt{src/}. My own website has a commit in its history called ``Delete .DS\_Store''. I'm not proud of it.
+  \item \textbf{Your zip files.} Zip a folder from Finder and send it to someone on Windows. They open it and find a \texttt{.DS\_Store} and a whole \texttt{\_\_MACOSX} folder full of more junk. They now think you're weird.
+  \item \textbf{USB sticks and network shares.} Plug a stick into a Mac for five seconds and every folder you clicked on gets one. Your Windows and Linux friends see all of them. Every. Single. One.
+  \item \textbf{Web servers.} Upload a folder to a server without cleaning it and anyone can download the \texttt{.DS\_Store} and read the names of files in that folder, including the ones you didn't link anywhere. There are tools made just for this. It's a real security problem, caused by a file whose job is to remember icon positions.
+\end{itemize}
+
+\section{Can I turn it off?}
+On your own Mac's drive? No. Apple gives you no setting for it. You get to live with it, like a roommate who pays no rent.
+
+On network shares and USB drives you can, with the Terminal commands from \href{https://ngiotsas.github.io/guides/make-finder-better.html}{the Finder guide}. For everything else, here's damage control.
+
+\section{Damage control}
+\textbf{Ignore it in every git repo, forever.} Do this once and you'll never commit one again:
+\begin{code}
+echo ".DS_Store" >> ~/.gitignore_global
+git config --global core.excludesfile ~/.gitignore_global
+\end{code}
+
+\textbf{Already committed some?} Remove them from the repo (your files stay where they are) and commit:
+\begin{code}
+find . -name .DS_Store -print0 | xargs -0 git rm --cached --ignore-unmatch
+git commit -m "Delete .DS_Store (again)"
+\end{code}
+
+\textbf{Nuke every one in a folder and everything under it:}
+\begin{code}
+find . -name .DS_Store -delete
+\end{code}
+Finder will make new ones next time you open those folders. This is a war you can't win, only manage.
+
+\textbf{Zip a folder without the junk:} use Terminal instead of Finder's \ui{Compress}:
+\begin{code}
+zip -r archive.zip my-folder -x "*.DS_Store"
+\end{code}
+No \texttt{.DS\_Store}, no \texttt{\_\_MACOSX}, no weird looks.
+
+\begin{callout}{In conclusion:}
+It's 2026, Finder still needs a hidden file in every folder to remember where an icon goes, and the rest of us have had a \texttt{.gitignore} line for it since the 2000s. Add it, nuke them, move on. I'll be here, deleting them.
+\end{callout}
+
+\end{document}

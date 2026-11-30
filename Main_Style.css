@@ -413,6 +413,9 @@ p.lede{color:var(--muted);max-width:62ch;margin:-14px 0 24px;}
 }
 .callout b{color:var(--accent-2);}
 .guide-back{margin-top:40px;font-family:var(--mono);font-size:13px;}
+.guide-downloads{margin:-12px 0 28px;font-family:var(--mono);font-size:12.5px;color:var(--muted);}
+.guide-downloads a{color:var(--accent);}
+.pdf-link{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;}
 
 @media (max-width:560px){
   .hop{grid-template-columns:24px 1fr;}
@@ -423,4 +426,11 @@ p.lede{color:var(--muted);max-width:62ch;margin:-14px 0 24px;}
   .proc-row .pid, .proc-row .user, .proc-row .cpu{
     display:inline-block;margin-right:10px;font-size:11px;color:var(--muted);
   }
+}
+
+/* ---------- print (guide PDFs) ---------- */
+@media print{
+  header.nav, footer, .guide-downloads, .guide-back{display:none!important;}
+  .page.subpage{padding-block:0;}
+  .guide pre, .callout{break-inside:avoid;}
 }

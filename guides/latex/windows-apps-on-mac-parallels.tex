@@ -1,0 +1,102 @@
+% How to use Access and other Windows-only apps on a Mac with Parallels Desktop -- Nick Giotsas
+% Web version: https://ngiotsas.github.io/guides/windows-apps-on-mac-parallels.html
+% Build: pdflatex windows-apps-on-mac-parallels.tex  (or tectonic)
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{0E9F6E}
+\definecolor{accent2}{HTML}{C2410C}
+\definecolor{muted}{HTML}{5B6B66}
+\definecolor{rule}{HTML}{D7DBD5}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em,topsep=0.2em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.2em}
+
+\newcommand{\kbd}[1]{{\setlength{\fboxsep}{1.5pt}\fbox{\ttfamily\small #1}}}
+\newcommand{\ui}[1]{\textit{#1}}
+\DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\small,frame=single,framesep=2.5mm,rulecolor=\color{rule}}
+\newtcolorbox{callout}[1]{colback=accent2!4,colframe=accent2,boxrule=0pt,leftrule=3pt,arc=2pt,fontupper=\small,before upper={\textbf{\color{accent2}#1}\enspace}}
+\newcommand{\guidetitle}[4]{%
+  {\color{accent2}\ttfamily\small #1\par}\vspace{0.2em}
+  {\LARGE\bfseries #2\par}\vspace{0.5em}
+  {\color{muted}#3\par}\vspace{0.3em}
+  {\small\color{muted}Nick Giotsas \textperiodcentered\ \href{#4}{web version}\par}
+  {\color{rule}\rule{\linewidth}{0.4pt}}\par}
+
+\begin{document}
+
+\guidetitle{// wine? no. parallels.}{How to use Access and other Windows-only apps on a Mac with Parallels Desktop}
+{You switched to a Mac. Great choice. Then someone sends you an Access database, your course needs iSpring, and you really miss PrintKey 2000. There's no Mac version of any of them. So we'll bring a little bit of Windows along, and make it look like it isn't there.}
+{https://ngiotsas.github.io/guides/windows-apps-on-mac-parallels.html}
+
+\section{What you need}
+\begin{itemize}
+  \item A Mac with at least 16~GB of RAM if you can. 8~GB works, but Windows and macOS will fight over it, and you'll lose.
+  \item About 60~GB of free disk space for Windows and your apps.
+  \item \href{https://www.parallels.com}{Parallels Desktop}. It's paid (a yearly subscription), but there's a free trial, so you can check your apps work before you pay.
+  \item A Windows 11 license. You can try it out without one, but you'll want to activate it eventually (and yes, you have one eh *wink wink*).
+  \item The Windows apps themselves, with their own licenses: Microsoft 365 for Access, iSpring Suite, and so on.
+\end{itemize}
+
+\section{Apple Silicon or Intel? It matters a bit}
+Click the Apple menu $\rightarrow$ \ui{About This Mac}. If it says \textbf{M1, M2, M3} or newer, you have Apple Silicon, and Parallels installs the ARM version of Windows 11. Sounds scary, but Windows has a built-in translator that runs normal Windows apps on it, and most work fine.
+
+``Most'' because apps that need their own drivers, like some printers, USB dongles and anti-cheat games, might not. That's why you use the trial first. If it says \textbf{Intel}, you get normal Windows and nearly everything just works.
+
+\section{1. Install Parallels and Windows}
+\begin{enumerate}
+  \item Download Parallels Desktop from \url{https://www.parallels.com} and install it.
+  \item The Installation Assistant opens. Choose \ui{Get Windows 11 from Microsoft} and click \ui{Install Windows}. Parallels downloads and installs it for you. No USB sticks, no boot menus. Compared to \href{https://ngiotsas.github.io/guides/windows-11-clean-install.html}{a real clean install}, this is a holiday.
+  \item Sign in or create a Parallels account when it asks, and wait. Go make a coffee.
+  \item When Windows is up, activate it in \ui{Settings $\rightarrow$ System $\rightarrow$ Activation}.
+\end{enumerate}
+
+\section{2. Install your Windows apps}
+Inside Windows, install apps exactly like on a normal PC. Some notes for the usual suspects:
+\begin{itemize}
+  \item \textbf{Microsoft Access:} it only exists for Windows, Mac Office doesn't have it. In Windows, sign in at \url{https://www.office.com} with your Microsoft 365 account and install the apps from there. Access is included in most Microsoft 365 plans for PC, but not all of them, so check yours.
+  \item \textbf{iSpring Suite:} it's an add-in for PowerPoint, and it needs the \emph{Windows} version of PowerPoint. So install Microsoft 365 in Windows first, then iSpring. Your Mac PowerPoint won't see it.
+  \item \textbf{PrintKey 2000:} the screenshot tool that refuses to die. Install it as normal. One problem: Mac keyboards don't have a \kbd{Print Screen} key. In Parallels, use the \ui{Devices $\rightarrow$ Keyboard} menu to send it, or assign it a Mac shortcut in Parallels' settings under \ui{Shortcuts}.
+  \item \textbf{Anything else:} same deal. Download the Windows installer inside Windows and run it.
+\end{itemize}
+
+\section{3. Turn on Coherence (the magic part)}
+By default, Windows runs in its own window, with its own desktop and taskbar. It works, but it feels like using a PC inside your Mac. Because it is.
+
+Switch on \textbf{Coherence} from the Parallels \ui{View} menu. The Windows desktop disappears and your Windows apps open as normal Mac windows, right next to your Mac apps. Access in your Dock, next to Safari. Cursed, but beautiful.
+
+Parallels also puts your Windows apps in a \ui{Windows Applications} folder in Launchpad and Finder, so you can open Access without ever seeing the Windows Start menu.
+
+\section{4. Getting files in and out}
+\begin{itemize}
+  \item Parallels shares your Mac's Desktop, Documents and Downloads with Windows by default. Save a database in Access, and it's right there in your Mac's Documents. No USB sticks, no emailing yourself.
+  \item Copy and paste works between Mac and Windows apps, and so does dragging files between them.
+  \item You can change what's shared in the virtual machine's settings, under \ui{Options $\rightarrow$ Sharing}.
+\end{itemize}
+
+\section{5. Tips}
+\begin{itemize}
+  \item \textbf{Give it enough memory:} in the virtual machine's settings, under \ui{Hardware}, 4~GB is the minimum, 8~GB if your Mac has 16~GB or more.
+  \item \textbf{Suspend it, don't shut it down:} close Windows with suspend and it comes back in seconds, exactly where you left it.
+  \item \textbf{Take a snapshot:} before installing something sketchy, take a snapshot. If it breaks Windows, go back in time. Windows on real PCs wishes it had this.
+  \item \textbf{Keep it updated:} it's still Windows. It still needs updates. Sorry.
+\end{itemize}
+
+\begin{callout}{Don't want to pay for Parallels?}
+\href{https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion}{VMware Fusion} is free for personal use and \href{https://mac.getutm.app}{UTM} is free and open source. Both run Windows, but neither is as polished, and nothing does Coherence quite as well. \href{https://www.codeweavers.com/crossover}{CrossOver} runs some Windows apps with no Windows at all. Some. Try your app in its trial first.
+\end{callout}
+
+\end{document}

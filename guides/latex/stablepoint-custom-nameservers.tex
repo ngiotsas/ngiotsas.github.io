@@ -1,0 +1,108 @@
+% How to set up custom cPanel nameservers on a Stablepoint reseller -- Nick Giotsas
+% Web version: https://ngiotsas.github.io/guides/stablepoint-custom-nameservers.html
+% Build: pdflatex stablepoint-custom-nameservers.tex  (or tectonic)
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{0E9F6E}
+\definecolor{accent2}{HTML}{C2410C}
+\definecolor{muted}{HTML}{5B6B66}
+\definecolor{rule}{HTML}{D7DBD5}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em,topsep=0.2em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.2em}
+
+\newcommand{\kbd}[1]{{\setlength{\fboxsep}{1.5pt}\fbox{\ttfamily\small #1}}}
+\newcommand{\ui}[1]{\textit{#1}}
+\DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\small,frame=single,framesep=2.5mm,rulecolor=\color{rule}}
+\newtcolorbox{callout}[1]{colback=accent2!4,colframe=accent2,boxrule=0pt,leftrule=3pt,arc=2pt,fontupper=\small,before upper={\textbf{\color{accent2}#1}\enspace}}
+\newcommand{\guidetitle}[4]{%
+  {\color{accent2}\ttfamily\small #1\par}\vspace{0.2em}
+  {\LARGE\bfseries #2\par}\vspace{0.5em}
+  {\color{muted}#3\par}\vspace{0.3em}
+  {\small\color{muted}Nick Giotsas \textperiodcentered\ \href{#4}{web version}\par}
+  {\color{rule}\rule{\linewidth}{0.4pt}}\par}
+
+\begin{document}
+
+\guidetitle{// dig ns yourhosting.com +short}{How to set up custom cPanel nameservers on a Stablepoint reseller}
+{You're a reseller now. You have clients. You have a brand. And your clients' domains point at someone else's nameservers. Let's fix that so they see \texttt{ns1.yourhosting.com} instead.}
+{https://ngiotsas.github.io/guides/stablepoint-custom-nameservers.html}
+
+\section{How it works (the 30-second version)}
+Your nameservers are just hostnames, like \texttt{ns1.yourhosting.com}, that point at the IP addresses of the real DNS servers behind your Stablepoint reseller account. So you're not running new DNS servers, you're putting your name on the front door.
+
+There's one catch: chicken, meet egg. To find \texttt{ns1.yourhosting.com}, the internet has to ask the nameservers for \texttt{yourhosting.com}\ldots\ which is \texttt{ns1.yourhosting.com}. So the registry holds the IPs directly. Those are called \textbf{glue records}, and they're the step everyone forgets.
+
+\section{What you need}
+\begin{itemize}
+  \item A Stablepoint reseller account with WHM access.
+  \item A domain for your brand (I'll use \texttt{yourhosting.com}), with access to the registrar it's registered at.
+  \item The IP addresses your nameservers should point at. These come from Stablepoint: check your welcome email or ask their support which IPs to use for private nameservers. Get IPv6 too if they have it, it's not 2005.
+\end{itemize}
+
+\section{1. Register the glue records at your registrar}
+\begin{enumerate}
+  \item Log in to wherever \texttt{yourhosting.com} is registered.
+  \item Find the section for registering nameservers. Every registrar calls it something different, because of course: \ui{Private Nameservers}, \ui{Child Nameservers}, \ui{Host Records}, \ui{Glue Records}, \ui{Register a Nameserver}\ldots
+  \item Create \texttt{ns1.yourhosting.com} with the first IP, and \texttt{ns2.yourhosting.com} with the second.
+\end{enumerate}
+Only got one IP? You can point both at it, but then ns2 is less ``backup'' and more ``ns1 wearing a hat''.
+
+\section{2. Add the A records}
+The glue lives at the registry. You also need normal DNS records for the same names, in the zone for \texttt{yourhosting.com}:
+\begin{code}
+ns1.yourhosting.com.   A      <first IP>
+ns2.yourhosting.com.   A      <second IP>
+\end{code}
+(Plus \texttt{AAAA} records if you have IPv6 addresses.) If \texttt{yourhosting.com} is hosted on your reseller account, add these in cPanel's \ui{Zone Editor} for that domain, or in WHM under \ui{DNS Functions $\rightarrow$ Edit DNS Zone}. They must match the glue records exactly.
+
+\section{3. Set the nameservers in WHM}
+This tells WHM what to put in the DNS zones of new accounts you create, so your clients get your nameservers by default.
+\begin{enumerate}
+  \item Log in to WHM.
+  \item Find where your reseller nameservers are set. On cPanel this lives in \ui{Edit Reseller Nameservers and Privileges}, which is normally something only the host can change. If you don't see an option for it in your WHM, open a ticket with Stablepoint and ask them to set \texttt{ns1.yourhosting.com} and \texttt{ns2.yourhosting.com} as your reseller nameservers.
+  \item Make sure your hosting packages and new accounts use them.
+\end{enumerate}
+
+\section{4. Point your clients' domains at them}
+At each client domain's registrar, change the nameservers to \texttt{ns1.yourhosting.com} and \texttt{ns2.yourhosting.com}. Accounts you created before this still have the old nameservers in their zones, and their domains still point at the old ones, so move them over one by one. Yes, by hand. Make a list.
+
+Don't forget your own domain, \texttt{yourhosting.com}. It can use its own nameservers, that's exactly what the glue records are for.
+
+\section{5. Check it actually works}
+Don't trust the registrar's green tick. Trust \texttt{dig}.
+
+Do the names resolve?
+\begin{code}
+dig +short A ns1.yourhosting.com
+dig +short A ns2.yourhosting.com
+\end{code}
+Is the glue at the registry? (For \texttt{.com} and \texttt{.net}, ask the registry's servers directly.)
+\begin{code}
+dig +norec @a.gtld-servers.net ns1.yourhosting.com A
+\end{code}
+You want to see your IP in the \texttt{ADDITIONAL} section. Then, does a client domain point at you?
+\begin{code}
+dig +short NS clientdomain.com
+\end{code}
+Changes at the registry are usually quick, but resolvers might hold onto old answers for up to a day or two. Don't panic, go water a plant.
+
+\begin{callout}{Things that will bite you:}
+Glue IPs that don't match your A records; only setting it up for new accounts and forgetting the old ones; and changing the server IPs later without updating the glue. If your nameservers ever stop resolving, every client domain on them goes down with them. No pressure.
+\end{callout}
+
+\end{document}
