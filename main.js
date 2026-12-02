@@ -42,8 +42,17 @@
     { src: 'bestviewedwith.gif',    alt: 'This page best viewed with:' },
     { src: 'best_chrome.gif',       alt: 'Best viewed with Chrome' },
     { src: 'anythingbut.gif',       alt: 'Anything but Chrome' },
+    { src: 'anydamn.gif',           alt: 'Any Damn Browser' },
+    { src: 'bestlandscape.gif',     alt: 'Best viewed in landscape!' },
     { src: 'bitwarden.gif',         alt: 'Bitwarden' },
-    { src: 'qbittorrent.png',       alt: 'qBittorrent: Don\'t forget to seed!' }
+    { src: 'qbittorrent.png',       alt: 'qBittorrent: Don\'t forget to seed!' },
+    { src: 'coreboot.gif',          alt: 'Coreboot' },
+    { src: 'css3.gif',              alt: 'Made with Cascading Style Sheets' },
+    { src: 'cssdif.gif',            alt: 'CSS is difficult' },
+    { src: 'adobesvg.gif',          alt: 'Adobe: This site is SVG powered' },
+    { src: 'adobe_get_flashplayer.gif', alt: 'Get Macromedia Flash Player' },
+    { src: 'amazon4.gif',           alt: 'amazon.com Privacy Information' },
+    { src: 'construction.gif',      alt: 'Under construction' }
   ];
 
   var MARQUEE_HTML =
