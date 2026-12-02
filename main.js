@@ -42,7 +42,8 @@
     { src: 'bestviewedwith.gif',    alt: 'This page best viewed with:' },
     { src: 'best_chrome.gif',       alt: 'Best viewed with Chrome' },
     { src: 'anythingbut.gif',       alt: 'Anything but Chrome' },
-    { src: 'bitwarden.gif',         alt: 'Bitwarden' }
+    { src: 'bitwarden.gif',         alt: 'Bitwarden' },
+    { src: 'qbittorrent.png',       alt: 'qBittorrent: Don\'t forget to seed!' }
   ];
 
   var FOOTER_HTML =
