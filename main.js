@@ -49,6 +49,8 @@
     { src: 'coreboot.gif',          alt: 'Coreboot' },
     { src: 'css3.gif',              alt: 'Made with Cascading Style Sheets' },
     { src: 'cssdif.gif',            alt: 'CSS is difficult' },
+    { src: 'https://jigsaw.w3.org/css-validator/images/vcss-blue', alt: 'Valid CSS!',
+      href: 'https://jigsaw.w3.org/css-validator/check/referer' },
     { src: 'adobesvg.gif',          alt: 'Adobe: This site is SVG powered' },
     { src: 'adobe_get_flashplayer.gif', alt: 'Get Macromedia Flash Player' },
     { src: 'amazon4.gif',           alt: 'amazon.com Privacy Information' },
@@ -64,7 +66,9 @@
     '  <span>uptime: since forever</span>\n' +
     '  <div class="footer-badges">\n' +
     '    <div class="badges">' + BADGES.map(function (b) {
-      return '<img src="' + BASE + 'images/' + b.src + '" alt="' + b.alt + '" width="88" height="31" loading="lazy">';
+      var src = /^https?:/.test(b.src) ? b.src : BASE + 'images/' + b.src;
+      var img = '<img src="' + src + '" alt="' + b.alt + '" width="88" height="31" loading="lazy">';
+      return b.href ? '<a href="' + b.href + '">' + img + '</a>' : img;
     }).join('') + '</div>\n' +
     '    <a class="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener" target="_blank">' +
     '<img src="' + BASE + 'images/by-nc-nd.eu.png" alt="Creative Commons BY-NC-ND licence" height="31" loading="lazy"></a>\n' +
