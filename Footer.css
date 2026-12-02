@@ -12,3 +12,31 @@ footer{
   gap:12px;
   flex-wrap:wrap;
 }
+
+/* Row of 88x31 badges under the footer text; licence badge pinned to the right. */
+.footer-badges{
+  flex-basis:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+.footer-badges .badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.footer-badges img{
+  display:block;
+  height:31px;
+  image-rendering:pixelated;
+}
+.footer-badges .license{
+  margin-left:auto;
+}
+.footer-badges .license img{
+  width:auto;
+  image-rendering:auto;
+}

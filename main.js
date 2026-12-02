@@ -36,9 +36,25 @@
     );
   }
 
+  // 88x31 buttons shown along the bottom of the footer; the CC licence badge sits apart on the right.
+  var BADGES = [
+    { src: 'giotsastechbutton.gif', alt: 'Powered by GIOTSASTECH' },
+    { src: 'bestviewedwith.gif',    alt: 'This page best viewed with:' },
+    { src: 'best_chrome.gif',       alt: 'Best viewed with Chrome' },
+    { src: 'anythingbut.gif',       alt: 'Anything but Chrome' },
+    { src: 'bitwarden.gif',         alt: 'Bitwarden' }
+  ];
+
   var FOOTER_HTML =
     '<span>© <span id="year"></span> Nick Giotsas — served over TLS, mostly.</span>\n' +
-    '  <span>uptime: since forever</span>';
+    '  <span>uptime: since forever</span>\n' +
+    '  <div class="footer-badges">\n' +
+    '    <div class="badges">' + BADGES.map(function (b) {
+      return '<img src="' + BASE + 'images/' + b.src + '" alt="' + b.alt + '" width="88" height="31" loading="lazy">';
+    }).join('') + '</div>\n' +
+    '    <a class="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener" target="_blank">' +
+    '<img src="' + BASE + 'images/by-nc-nd.eu.png" alt="Creative Commons BY-NC-ND licence" height="31" loading="lazy"></a>\n' +
+    '  </div>';
 
   try {
     var header = document.querySelector('header.nav');
