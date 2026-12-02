@@ -46,6 +46,10 @@
     { src: 'qbittorrent.png',       alt: 'qBittorrent: Don\'t forget to seed!' }
   ];
 
+  var MARQUEE_HTML =
+    '<div class="top-marquee" role="marquee" aria-label="Best viewed with Chromium, WebKit and Firefox">' +
+    '<span aria-hidden="true">★ BEST VIEWED WITH CHROMIUM, WEBKIT AND FIREFOX ★</span></div>';
+
   var FOOTER_HTML =
     '<span>© <span id="year"></span> Nick Giotsas — served over TLS, mostly.</span>\n' +
     '  <span>uptime: since forever</span>\n' +
@@ -62,6 +66,7 @@
     if (header) {
       var activeKey = header.getAttribute('data-page') || 'home';
       header.innerHTML = buildHeaderHTML(activeKey);
+      header.insertAdjacentHTML('beforebegin', MARQUEE_HTML);
     }
   } catch (e) {
     /* no-op: worst case the page has no nav bar */
