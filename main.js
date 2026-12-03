@@ -39,6 +39,7 @@
   // 88x31 buttons shown along the bottom of the footer; the CC licence badge sits apart on the right.
   var BADGES = [
     { src: 'giotsastechbutton.gif', alt: 'Powered by GIOTSASTECH' },
+    { src: 'redxen.gif',            alt: 'RedXen.eu', href: 'https://redxen.eu/' },
     { src: 'bestviewedwith.gif',    alt: 'This page best viewed with:' },
     { src: 'best_chrome.gif',       alt: 'Best viewed with Chrome' },
     { src: 'anythingbut.gif',       alt: 'Anything but Chrome' },
