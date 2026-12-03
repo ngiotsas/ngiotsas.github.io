@@ -74,7 +74,7 @@
     '<p class="license-text"><a href="https://ngiotsas.github.io">Nick Giotsas Website</a> © 2026 by ' +
     '<a href="https://otexnikossas.deviantart.com">NIKOS GIOTSAS</a> is licensed under ' +
     '<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>' +
-    ['cc', 'by', 'nc', 'nd'].map(function (i) {
+    ['cc', 'by', 'nc-eu', 'nd'].map(function (i) {
       return '<img src="https://mirrors.creativecommons.org/presskit/icons/' + i + '.svg" alt="">';
     }).join('') + '</p></div>\n' +
     '  </div>';
