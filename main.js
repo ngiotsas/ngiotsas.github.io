@@ -68,8 +68,15 @@
       var img = '<img src="' + src + '" alt="' + alt + '" width="88" height="31" loading="lazy">';
       return b.href ? '<a href="' + b.href + '" target="_blank" rel="noopener">' + img + '</a>' : img;
     }).join('') + '<a class="badges-more" href="' + BASE + '88x31/index.html">all 88x31 buttons →</a></div>\n' +
-    '    <a class="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener" target="_blank">' +
-    '<img src="' + BASE + 'images/by-nc-nd.eu.png" alt="Creative Commons BY-NC-ND licence" height="31" loading="lazy"></a>\n' +
+    '    <div class="license">' +
+    '<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener" target="_blank">' +
+    '<img src="' + BASE + 'images/by-nc-nd.eu.png" alt="Creative Commons BY-NC-ND licence" height="31" loading="lazy"></a>' +
+    '<p class="license-text"><a href="https://ngiotsas.github.io">Nick Giotsas Website</a> © 2026 by ' +
+    '<a href="https://otexnikossas.deviantart.com">NIKOS GIOTSAS</a> is licensed under ' +
+    '<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>' +
+    ['cc', 'by', 'nc', 'nd'].map(function (i) {
+      return '<img src="https://mirrors.creativecommons.org/presskit/icons/' + i + '.svg" alt="">';
+    }).join('') + '</p></div>\n' +
     '  </div>';
 
   try {
