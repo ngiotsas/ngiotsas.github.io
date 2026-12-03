@@ -40,3 +40,8 @@ footer{
   width:auto;
   image-rendering:auto;
 }
+.footer-badges .badges-more{
+  align-self:center;
+  margin-left:6px;
+  color:var(--muted);
+}

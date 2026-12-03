@@ -37,6 +37,7 @@
   }
 
   // 88x31 buttons shown along the bottom of the footer; the CC licence badge sits apart on the right.
+  // The full collection lives on the plain 88x31/index.html page.
   var BADGES = [
     { src: 'giotsastechbutton.gif', alt: 'Powered by GIOTSASTECH' },
     { src: 'redxen.gif',            alt: 'RedXen.eu', href: 'https://redxen.eu/' },
@@ -45,28 +46,12 @@
     { src: 'anythingbut.gif',       alt: 'Anything but Chrome' },
     { src: 'anydamn.gif',           alt: 'Any Damn Browser' },
     { src: 'get.gif',               alt: 'Get Firefox', href: 'https://www.mozilla.org/firefox/' },
-    { src: 'Button_InternetExplerror.gif', alt: 'Never Internet Explerror' },
-    { src: 'bestlandscape.gif',     alt: 'Best viewed in landscape!' },
     { src: 'bitwarden.gif',         alt: 'Bitwarden' },
     { src: 'qbittorrent.png',       alt: 'qBittorrent: Don\'t forget to seed!' },
-    { src: 'coreboot.gif',          alt: 'Coreboot' },
-    { src: 'css3.gif',              alt: 'Made with Cascading Style Sheets' },
-    { src: 'cssdif.gif',            alt: 'CSS is difficult' },
-    { src: 'html_learn_it_today.gif', alt: '<HTML> Learn it today!', href: 'https://developer.mozilla.org/en-US/docs/Web/HTML' },
-    { src: 'https://jigsaw.w3.org/css-validator/images/vcss-blue', alt: 'Valid CSS!',
-      href: 'https://jigsaw.w3.org/css-validator/check/referer' },
-    { src: 'adobesvg.gif',          alt: 'Adobe: This site is SVG powered' },
-    { src: 'adobe_get_flashplayer.gif', alt: 'Get Macromedia Flash Player' },
-    { src: 'GETACRO.gif',           alt: 'Get Adobe Reader', href: 'https://get.adobe.com/reader/' },
-    { src: 'acrobat.gif',           alt: 'Get Acrobat', href: 'https://get.adobe.com/reader/' },
-    { src: 'amazon4.gif',           alt: 'amazon.com Privacy Information' },
-    { src: 'apple_computer.gif',    alt: 'Apple Computer', href: 'https://www.apple.com/' },
-    { src: 'google_25wht.gif',      alt: 'Google', href: 'https://www.google.com/' },
-    { src: 'gmail.gif',             alt: 'Gmail', href: 'https://mail.google.com/' },
     { src: 'winrar.gif',            alt: 'Now! download WinRAR', href: 'https://www.win-rar.com/download.html' },
-    { src: 'winrar.jpg',            alt: 'WinRAR', href: 'https://www.win-rar.com/' },
-    { src: 'gc_icon2.gif',          alt: 'GeoCities' },
-    { src: 'construction.gif',      alt: 'Under construction' }
+    { src: 'coreboot.gif',          alt: 'Coreboot' },
+    { src: 'https://jigsaw.w3.org/css-validator/images/vcss-blue', alt: 'Valid CSS!',
+      href: 'https://jigsaw.w3.org/css-validator/check/referer' }
   ];
 
   var MARQUEE_HTML =
@@ -82,7 +67,7 @@
       var alt = b.alt.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       var img = '<img src="' + src + '" alt="' + alt + '" width="88" height="31" loading="lazy">';
       return b.href ? '<a href="' + b.href + '" target="_blank" rel="noopener">' + img + '</a>' : img;
-    }).join('') + '</div>\n' +
+    }).join('') + '<a class="badges-more" href="' + BASE + '88x31/index.html">all 88x31 buttons →</a></div>\n' +
     '    <a class="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener" target="_blank">' +
     '<img src="' + BASE + 'images/by-nc-nd.eu.png" alt="Creative Commons BY-NC-ND licence" height="31" loading="lazy"></a>\n' +
     '  </div>';
