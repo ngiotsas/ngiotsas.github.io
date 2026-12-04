@@ -434,3 +434,29 @@ p.lede{color:var(--muted);max-width:62ch;margin:-14px 0 24px;}
   .page.subpage{padding-block:0;}
   .guide pre, .callout{break-inside:avoid;}
 }
+
+/* ---------- Cucumber easter egg (popup markup lives in main.js) ---------- */
+.cucumber{
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:22px 26px;
+  font-family:var(--mono);
+  min-width:min(280px, calc(100vw - 32px));
+}
+.cucumber::backdrop{
+  background:rgb(0 0 0 / .55);
+}
+.cucumber-q{
+  margin:0 0 16px;
+  font-size:16px;
+}
+.cucumber-q .prompt{
+  color:var(--accent);
+  margin-right:6px;
+}
+.cucumber-a{
+  display:flex;
+  gap:10px;
+}

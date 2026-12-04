@@ -123,4 +123,49 @@
   } catch (e) {
     /* no-op: footer just shows no clock if this fails */
   }
+
+  // Easter egg: click empty background 5 times in a row and you get asked about cucumbers.
+  try {
+    var clicks = 0, lastClick = 0;
+    var isBackground = function (el) {
+      return el === document.documentElement || el === document.body ||
+        (el.matches && el.matches('main, main > .page, footer.wrap'));
+    };
+    var askCucumber = function () {
+      if (document.getElementById('cucumber')) return;
+      var dlg = document.createElement('dialog');
+      dlg.id = 'cucumber';
+      dlg.className = 'cucumber';
+      dlg.innerHTML =
+        '<p class="cucumber-q"><span class="prompt">$</span> cucumber?</p>' +
+        '<div class="cucumber-a">' +
+        '<button class="btn primary" data-answer="y">[y]es</button>' +
+        '<button class="btn ghost" data-answer="n">[n]o</button></div>';
+      var answer = function (a) {
+        if (a === 'y') window.location.href = 'https://treloaggouri.vanic.cc/';
+        else dlg.close();
+      };
+      dlg.addEventListener('click', function (e) {
+        var a = e.target.getAttribute && e.target.getAttribute('data-answer');
+        if (a) answer(a);
+        else if (e.target === dlg) dlg.close();
+      });
+      dlg.addEventListener('keydown', function (e) {
+        var k = e.key.toLowerCase();
+        if (k === 'y' || k === 'n') { e.preventDefault(); answer(k); }
+      });
+      dlg.addEventListener('close', function () { dlg.remove(); });
+      document.body.appendChild(dlg);
+      dlg.showModal();
+    };
+    document.addEventListener('click', function (e) {
+      if (!isBackground(e.target)) { clicks = 0; return; }
+      var now = Date.now();
+      clicks = now - lastClick < 1500 ? clicks + 1 : 1;
+      lastClick = now;
+      if (clicks >= 5) { clicks = 0; askCucumber(); }
+    });
+  } catch (e) {
+    /* no-op: no cucumbers today */
+  }
 })();
