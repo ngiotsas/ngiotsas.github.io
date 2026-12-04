@@ -168,4 +168,18 @@
   } catch (e) {
     /* no-op: no cucumbers today */
   }
+
+  // Page-view counter: GoatCounter's 1x1 image pixel (no cookies, no personal data).
+  // Only counts on the live site, so local previews don't show up in the stats.
+  try {
+    if (location.hostname === 'ngiotsas.github.io') {
+      new Image().src = 'https://otexnikossas.goatcounter.com/count' +
+        '?p=' + encodeURIComponent(location.pathname) +
+        '&t=' + encodeURIComponent(document.title) +
+        '&r=' + encodeURIComponent(document.referrer) +
+        '&rnd=' + Math.random().toString(36).slice(2);
+    }
+  } catch (e) {
+    /* no-op: the visit just isn't counted */
+  }
 })();
