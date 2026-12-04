@@ -60,7 +60,7 @@
 
   var FOOTER_HTML =
     '<span>© <span id="year"></span> Nick Giotsas — served over TLS, mostly.</span>\n' +
-    '  <span>uptime: since forever</span>\n' +
+    '  <span><time id="clock"></time> · uptime: since forever</span>\n' +
     '  <div class="footer-badges">\n' +
     '    <div class="badges">' + BADGES.map(function (b) {
       var src = /^https?:/.test(b.src) ? b.src : BASE + 'images/' + b.src;
@@ -102,5 +102,25 @@
     if (year) year.textContent = new Date().getFullYear();
   } catch (e) {
     /* no-op: footer just shows nothing if this fails */
+  }
+
+  // Live clock in the footer, visitor's local time, e.g. "Mon-23-Nov 2026 18:00".
+  try {
+    var clock = document.getElementById('clock');
+    if (clock) {
+      var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      var tick = function () {
+        var d = new Date();
+        clock.textContent = DAYS[d.getDay()] + '-' + pad(d.getDate()) + '-' + MONTHS[d.getMonth()] + ' ' +
+          d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+        clock.setAttribute('datetime', d.toISOString());
+        setTimeout(tick, 60000 - d.getSeconds() * 1000 - d.getMilliseconds());
+      };
+      tick();
+    }
+  } catch (e) {
+    /* no-op: footer just shows no clock if this fails */
   }
 })();
