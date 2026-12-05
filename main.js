@@ -41,6 +41,8 @@
   var BADGES = [
     { src: 'giotsastechbutton.gif', alt: 'Powered by GIOTSASTECH' },
     { src: 'redxen.gif',            alt: 'RedXen.eu', href: 'https://redxen.eu/' },
+    { src: 'vanic.png',             alt: 'Vanic', href: 'https://vanic.cc/' },
+    { src: 'chaox-wbanner.gif',     alt: 'Chaox', href: 'https://chaox.ro/' },
     { src: 'bestviewedwith.gif',    alt: 'This page best viewed with:' },
     { src: 'best_chrome.gif',       alt: 'Best viewed with Chrome' },
     { src: 'anythingbut.gif',       alt: 'Anything but Chrome' },
