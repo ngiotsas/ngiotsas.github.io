@@ -49,7 +49,7 @@
     { src: 'bitwarden.gif',         alt: 'Bitwarden' },
     { src: 'qbittorrent.png',       alt: 'qBittorrent: Don\'t forget to seed!' },
     { src: 'winrar.gif',            alt: 'Now! download WinRAR', href: 'https://www.win-rar.com/download.html' },
-    { src: 'coreboot.gif',          alt: 'Coreboot' },
+    { src: 'cssdif.gif',            alt: 'CSS is difficult' },
     { src: 'https://jigsaw.w3.org/css-validator/images/vcss-blue', alt: 'Valid CSS!',
       href: 'https://jigsaw.w3.org/css-validator/check/referer' }
   ];
